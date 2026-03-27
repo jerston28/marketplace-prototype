@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MarketLink — Seller</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    // ✏️ REPLACE WITH YOUR EMAILJS PUBLIC KEY
+    emailjs.init(rMYrc6on0_NVkzPkt);
+  </script>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, orderBy, query }
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // ✏️ REPLACE THIS WITH YOUR FIREBASE CONFIG
+    const firebaseConfig = {
+  apiKey: "AIzaSyDfhZ3sl_Q47YLNazcvwTLxPPI1wIcvCrY",
+  authDomain: "marketplace-prototype-7c639.firebaseapp.com",
+  databaseURL: "https://marketplace-prototype-7c639-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "marketplace-prototype-7c639",
+  storageBucket: "marketplace-prototype-7c639.firebasestorage.app",
+  messagingSenderId: "1077701984806",
+  appId: "1:1077701984806:web:8a51ad90b34af739a21ce7"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function loadRequests() {
+      const container = document.getElementById("requests-list");
+      const loader    = document.getElementById("loader");
+
+      try {
+        const q = query(collection(db, "requests"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+
+        loader.style.display = "none";
+
+        if (snapshot.empty) {
+          container.innerHTML = `<p class="empty-msg">No product requests yet. Check back soon.</p>`;
+          return;
+        }
+
+        snapshot.forEach(doc => {
+          const data = doc.data();
+          const card = document.createElement("div");
+          card.className = "request-card";
+          card.innerHTML = `
+            <div class="req-meta">
+              <span class="req-tag">REQUEST</span>
+              <span class="req-time">${data.createdAt ? new Date(data.createdAt.toDate()).toLocaleDateString() : "Just now"}</span>
+            </div>
+            <h3 class="req-product">${data.product}</h3>
+            <p class="req-email">📧 ${data.email}</p>
+
+            <div class="offer-form" id="form-${doc.id}">
+              <input type="date" id="date-${doc.id}" class="date-input" />
+              <button onclick="sendOffer('${doc.id}', '${data.email}', \`${data.product}\`)">
+                Send Offer →
+              </button>
+            </div>
+            <p id="sent-${doc.id}" class="sent-msg"></p>
+          `;
+          container.appendChild(card);
+        });
+
+      } catch (err) {
+        console.error(err);
+        loader.textContent = "❌ Failed to load requests. Check Firebase config.";
+      }
+    }
+
+    window.sendOffer = async function(id, customerEmail, productName) {
+      const dateInput = document.getElementById(`date-${id}`);
+      const sentMsg   = document.getElementById(`sent-${id}`);
+      const deliveryDate = dateInput.value;
+
+      if (!deliveryDate) {
+        sentMsg.textContent = "⚠️ Please pick a delivery date first.";
+        sentMsg.style.color = "#f59e0b";
+        return;
+      }
+
+      sentMsg.textContent = "Sending...";
+
+      try {
+        // ✏️ REPLACE service_xxxx and template_xxxx with YOUR IDs from EmailJS
+        await emailjs.send(service_bkjv0o6, template_hwx7a8o, {
+          to_email:      customerEmail,
+          product_name:  productName,
+          delivery_date: deliveryDate
+        });
+
+        sentMsg.textContent = `✅ Offer sent to ${customerEmail}`;
+        sentMsg.style.color = "#22c55e";
+        dateInput.disabled = true;
+      } catch (err) {
+        console.error(err);
+        sentMsg.textContent = "❌ Email failed. Check EmailJS config.";
+        sentMsg.style.color = "#ef4444";
+      }
+    };
+
+    loadRequests();
+  </script>
+</head>
+<body class="inner-body">
+
+  <div class="noise"></div>
+
+  <div class="inner-container">
+    <a href="index.html" class="back-link">← Back</a>
+
+    <div class="page-header">
+      <span class="page-tag">SELLER</span>
+      <h1 class="page-title">CUSTOMER REQUESTS</h1>
+      <p class="page-sub">Browse what customers are looking for. If you have it, pick a delivery date and send them an offer.</p>
+    </div>
+
+    <p id="loader" class="loader-msg">Loading requests...</p>
+    <div id="requests-list" class="requests-grid"></div>
+  </div>
+
+</body>
+</html>

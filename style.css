@@ -1,0 +1,459 @@
+/* ============================================
+   MARKETLINK — Global Styles
+   Theme: Black, Grey, White — Industrial Minimal
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root {
+  --black:      #0a0a0a;
+  --dark:       #111111;
+  --grey-deep:  #1c1c1c;
+  --grey-mid:   #2e2e2e;
+  --grey-light: #4a4a4a;
+  --grey-muted: #888888;
+  --white-dim:  #b0b0b0;
+  --white:      #e8e8e8;
+  --white-pure: #ffffff;
+  --accent:     #d4d4d4;
+  --success:    #22c55e;
+  --error:      #ef4444;
+  --warning:    #f59e0b;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { font-size: 16px; }
+
+body {
+  background-color: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---- Noise texture overlay ---- */
+.noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* =====================
+   HOME PAGE
+   ===================== */
+
+.home-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-container {
+  position: relative;
+  z-index: 1;
+  width: min(900px, 95vw);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.brand-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--white-pure);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+.brand-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: 0.15em;
+  color: var(--white-pure);
+}
+
+.brand-sub {
+  color: var(--grey-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 60px;
+  font-style: italic;
+}
+
+.role-cards {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--grey-mid);
+}
+
+.role-card {
+  flex: 1;
+  padding: 48px 40px;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: background 0.25s ease;
+  background: var(--dark);
+}
+
+.role-card:hover {
+  background: var(--grey-deep);
+}
+
+.role-card:hover .card-arrow {
+  transform: translateX(8px);
+}
+
+.divider-line {
+  width: 1px;
+  background: var(--grey-mid);
+  flex-shrink: 0;
+}
+
+.card-tag {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--grey-muted);
+  margin-bottom: 24px;
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  filter: grayscale(1);
+}
+
+.card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  letter-spacing: 0.1em;
+  color: var(--white-pure);
+  margin-bottom: 12px;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--grey-muted);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 280px;
+}
+
+.card-arrow {
+  font-size: 1.4rem;
+  color: var(--white);
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.footer-note {
+  margin-top: 40px;
+  font-size: 0.72rem;
+  color: var(--grey-light);
+  letter-spacing: 0.08em;
+}
+
+/* =====================
+   INNER PAGES (Customer & Seller)
+   ===================== */
+
+.inner-body {
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px 80px;
+}
+
+.inner-container {
+  position: relative;
+  z-index: 1;
+  width: min(680px, 100%);
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--grey-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 48px;
+  transition: color 0.2s;
+}
+
+.back-link:hover { color: var(--white); }
+
+.page-header {
+  margin-bottom: 40px;
+}
+
+.page-tag {
+  display: inline-block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--grey-muted);
+  border: 1px solid var(--grey-mid);
+  padding: 4px 10px;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 0.08em;
+  color: var(--white-pure);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.page-sub {
+  font-size: 0.9rem;
+  color: var(--grey-muted);
+  line-height: 1.6;
+}
+
+/* =====================
+   CUSTOMER FORM
+   ===================== */
+
+.form-card {
+  background: var(--dark);
+  border: 1px solid var(--grey-mid);
+  padding: 40px;
+}
+
+.form-group {
+  margin-bottom: 28px;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: var(--grey-muted);
+  margin-bottom: 10px;
+}
+
+.form-group input {
+  width: 100%;
+  background: var(--grey-deep);
+  border: 1px solid var(--grey-mid);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+.form-group input::placeholder {
+  color: var(--grey-light);
+}
+
+.form-group input:focus {
+  border-color: var(--white-dim);
+}
+
+button {
+  width: 100%;
+  background: var(--white-pure);
+  color: var(--black);
+  border: none;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+
+.status.success { color: var(--success); }
+.status.error   { color: var(--error); }
+
+/* =====================
+   SELLER — REQUEST CARDS
+   ===================== */
+
+.loader-msg {
+  color: var(--grey-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.empty-msg {
+  color: var(--grey-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.requests-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.request-card {
+  background: var(--dark);
+  border: 1px solid var(--grey-mid);
+  padding: 28px 32px;
+  transition: border-color 0.2s;
+}
+
+.request-card:hover {
+  border-color: var(--grey-light);
+}
+
+.req-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.req-tag {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--grey-muted);
+  border: 1px solid var(--grey-mid);
+  padding: 3px 8px;
+}
+
+.req-time {
+  font-size: 0.75rem;
+  color: var(--grey-light);
+}
+
+.req-product {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--white-pure);
+  margin-bottom: 6px;
+}
+
+.req-email {
+  font-size: 0.82rem;
+  color: var(--grey-muted);
+  margin-bottom: 20px;
+}
+
+.offer-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.offer-form button {
+  width: auto;
+  padding: 12px 24px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.date-input {
+  flex: 1;
+  background: var(--grey-deep);
+  border: 1px solid var(--grey-mid);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 0;
+  color-scheme: dark;
+}
+
+.date-input:focus {
+  border-color: var(--white-dim);
+}
+
+.date-input:disabled {
+  opacity: 0.4;
+}
+
+.sent-msg {
+  margin-top: 10px;
+  font-size: 0.82rem;
+}
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+
+@media (max-width: 600px) {
+  .role-cards {
+    flex-direction: column;
+  }
+
+  .divider-line {
+    width: 100%;
+    height: 1px;
+  }
+
+  .role-card {
+    padding: 32px 24px;
+  }
+
+  .form-card {
+    padding: 28px 24px;
+  }
+
+  .offer-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .offer-form button {
+    width: 100%;
+  }
+}

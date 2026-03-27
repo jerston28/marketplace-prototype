@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MarketLink — Customer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp }
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // ✏️ REPLACE THIS WITH YOUR FIREBASE CONFIG
+    const firebaseConfig = {
+  apiKey: "AIzaSyDfhZ3sl_Q47YLNazcvwTLxPPI1wIcvCrY",
+  authDomain: "marketplace-prototype-7c639.firebaseapp.com",
+  databaseURL: "https://marketplace-prototype-7c639-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "marketplace-prototype-7c639",
+  storageBucket: "marketplace-prototype-7c639.firebasestorage.app",
+  messagingSenderId: "1077701984806",
+  appId: "1:1077701984806:web:8a51ad90b34af739a21ce7"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.submitRequest = async function () {
+      const product = document.getElementById("product").value.trim();
+      const email   = document.getElementById("email").value.trim();
+      const status  = document.getElementById("status");
+
+      if (!product || !email) {
+        status.textContent = "⚠️ Please fill in both fields.";
+        status.className = "status error";
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      try {
+        await addDoc(collection(db, "requests"), {
+          product,
+          email,
+          createdAt: serverTimestamp()
+        });
+
+        status.textContent = "✅ Request submitted! Sellers will contact you at " + email;
+        status.className = "status success";
+        document.getElementById("product").value = "";
+        document.getElementById("email").value = "";
+      } catch (err) {
+        console.error(err);
+        status.textContent = "❌ Error submitting request. Check console for details.";
+        status.className = "status error";
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Submit Request";
+    };
+  </script>
+</head>
+<body class="inner-body">
+
+  <div class="noise"></div>
+
+  <div class="inner-container">
+    <a href="index.html" class="back-link">← Back</a>
+
+    <div class="page-header">
+      <span class="page-tag">CUSTOMER</span>
+      <h1 class="page-title">REQUEST A PRODUCT</h1>
+      <p class="page-sub">Tell us what you're looking for. Sellers on the platform will reach out to you directly via email.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="form-group">
+        <label for="product">PRODUCT NAME</label>
+        <input type="text" id="product" placeholder="e.g. Sony WH-1000XM5 Headphones" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">YOUR EMAIL ADDRESS</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+
+      <button id="submitBtn" onclick="submitRequest()">Submit Request</button>
+
+      <p id="status" class="status"></p>
+    </div>
+  </div>
+
+</body>
+</html>
