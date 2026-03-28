@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <script>
     // ✏️ REPLACE WITH YOUR EMAILJS PUBLIC KEY
-    emailjs.init(rMYrc6on0_NVkzPkt);
+    emailjs.init("rMYrc6on0_NVkzPkt");
   </script>
 
   <!-- Firebase SDK -->
@@ -93,7 +93,7 @@
 
       try {
         // ✏️ REPLACE service_xxxx and template_xxxx with YOUR IDs from EmailJS
-        await emailjs.send(service_bkjv0o6, template_hwx7a8o, {
+        await emailjs.send("service_bkjv0o6","template_hwx7a8o", {
           to_email:      customerEmail,
           product_name:  productName,
           delivery_date: deliveryDate
